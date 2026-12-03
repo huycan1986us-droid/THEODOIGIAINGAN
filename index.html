@@ -85,7 +85,7 @@
 
   <!-- Top Header -->
   <header class="bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-lg shadow-blue-900/40 ring-1 ring-white/15">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -165,7 +165,7 @@
 
     <!-- Navigation Tabs -->
     <div class="bg-white/95 backdrop-blur border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto">
         <button type="button" data-tab="overview" class="nav-tab tab-active px-4 py-3 text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 rounded-t-lg">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
           <span>Tổng quan &amp; Nguồn vốn</span>
@@ -184,7 +184,33 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+    <!-- Left Column: Sticky Live Disbursement Notification Panel -->
+    <aside class="md:col-span-4 lg:col-span-3 md:sticky md:top-[132px]">
+      <div id="recentNotifCard" class="card-elevated rounded-2xl overflow-hidden border-t-4 border-t-emerald-500">
+        <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-50/90 to-teal-50/50 border-b border-slate-200/80">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-sm font-bold text-slate-900 leading-tight">Phát sinh giải ngân mới</h3>
+                <p class="text-[11px] text-slate-500 truncate">Cập nhật tự động theo thời gian thực</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between gap-2">
+            <span id="recentNotifCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-emerald-700 border border-emerald-200 shadow-2xs">0 cập nhật mới</span>
+            <button type="button" id="btnSidebarMarkRead" class="text-[11px] font-semibold text-blue-600 hover:text-blue-800 transition">Đánh dấu đã đọc</button>
+          </div>
+        </div>
+        <div id="recentNotifList" class="p-3 space-y-2.5 max-h-[calc(100vh-250px)] overflow-y-auto"></div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Main Views -->
+    <div class="md:col-span-8 lg:col-span-9 min-w-0 space-y-6">
 
     <!-- TAB 1: OVERVIEW & CAPITAL SOURCES -->
     <section id="tab-overview" class="space-y-6">
@@ -235,23 +261,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Live Disbursement Notification Box -->
-      <div id="recentNotifCard" class="card-elevated rounded-2xl p-4 sm:p-5 border-l-4 border-l-emerald-500">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">Thông báo phát sinh số liệu giải ngân mới</h3>
-              <p class="text-xs text-slate-500">Tự động cập nhật khi có người điều chỉnh số liệu giải ngân trên bất kỳ máy tính nào</p>
-            </div>
-          </div>
-          <span id="recentNotifCount" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">0 cập nhật mới</span>
-        </div>
-        <div id="recentNotifList" class="space-y-2"></div>
       </div>
 
       <!-- KPI Cards -->
@@ -593,19 +602,20 @@ git push -u origin main</code></pre>
         </div>
       </div>
     </section>
+    </div>
 
   </main>
 
   <!-- Footer -->
   <footer class="mt-auto border-t border-slate-200/80 bg-white/80 backdrop-blur-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
       <div class="flex items-center gap-2 text-center sm:text-left">
         <span class="w-2 h-2 rounded-full bg-blue-600 shrink-0 hidden sm:inline-block"></span>
         <span>Ứng dụng được tạo bởi <strong class="font-semibold text-slate-900">Đỗ Ngọc Huy</strong>, chuyên viên <strong class="font-semibold text-slate-800">Phòng Kinh tế, Hạ tầng và Đô thị phường Quy Nhơn Đông</strong>.</span>
       </div>
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200 shrink-0">
         <span>Phiên bản</span>
-        <span class="text-blue-700 font-bold">v3.7</span>
+        <span class="text-blue-700 font-bold">v4.1</span>
       </div>
     </div>
   </footer>
@@ -705,7 +715,7 @@ git push -u origin main</code></pre>
   <script>
     const STORAGE_KEY = 'vdt_giai_ngan_2026_v1';
     const SYNC_URL_STORAGE_KEY = 'vdt_sync_url_2026_v1';
-    const NOTIF_READ_KEY = 'vdt_notif_read_at_2026_v1';
+    const NOTIF_READ_MAP_KEY = 'vdt_notif_read_map_2026_v1';
     // Dán URL Web App từ Google Apps Script vào giữa 2 dấu nháy dưới đây (1 lần duy nhất) để mọi máy tự động đồng bộ:
     const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbw9xrLxJ0JR1Ssn5VbAM6dS47p1Hr_18yNgc3O1xZ13qnyyc3cv5RRMsEUxhOY0xo2w/exec';
 
@@ -1927,32 +1937,40 @@ git push -u origin main</code></pre>
         if (data && Array.isArray(data.projects) && data.projects.length > 0) {
           const prevMap = new Map(state.projects.map(p => [p.id, p]));
           const prevStr = JSON.stringify(state.projects);
-          const nextStr = JSON.stringify(data.projects);
           const newlyChangedNames = [];
 
-          if (prevStr !== nextStr) {
-            for (const np of data.projects) {
-              const op = prevMap.get(np.id);
-              const oldGn = op ? getProjectMetrics(op, 'all').gn : 0;
-              const newGn = getProjectMetrics(np, 'all').gn;
-              const delta = newGn - oldGn;
-              if (delta !== 0) {
-                newlyChangedNames.push(`#${np.id} (${delta > 0 ? '+' : ''}${formatMoney(delta)})`);
-                // Nếu máy kia chưa kịp ghi lastUpdate, tự bổ sung
-                if (!np.lastUpdate || !np.lastUpdate.at) {
-                  np.lastUpdate = {
-                    at: new Date().toISOString(),
-                    deltaGn: delta,
-                    newGn,
-                    type: 'disbursement',
-                    changedSources: [],
-                    note: `Giải ngân thay đổi ${delta > 0 ? '+' : ''}${formatMoney(delta)}`
-                  };
+          for (const np of data.projects) {
+            const op = prevMap.get(np.id);
+            const oldGn = op ? getProjectMetrics(op, 'all').gn : 0;
+            const newGn = getProjectMetrics(np, 'all').gn;
+            const delta = newGn - oldGn;
+            if (delta !== 0) {
+              newlyChangedNames.push(`#${np.id} (${delta > 0 ? '+' : ''}${formatMoney(delta)})`);
+              if (!np.lastUpdate || !np.lastUpdate.at) {
+                const changedSources = [];
+                for (const s of SOURCES) {
+                  const og = op ? (Number(op.sources?.[s.key]?.gn) || 0) : 0;
+                  const ng = Number(np.sources?.[s.key]?.gn) || 0;
+                  if (ng !== og) {
+                    changedSources.push({ key: s.key, short: s.short, delta: ng - og });
+                  }
                 }
+                np.lastUpdate = {
+                  at: new Date().toISOString(),
+                  deltaGn: delta,
+                  newGn,
+                  type: 'disbursement',
+                  changedSources,
+                  note: `Giải ngân thay đổi ${delta > 0 ? '+' : ''}${formatMoney(delta)}`
+                };
               }
+            } else if ((!np.lastUpdate || !np.lastUpdate.at) && op && op.lastUpdate && op.lastUpdate.at) {
+              // Giữ nguyên thông báo đã ghi nhận trên máy nếu Google Sheets chưa có trường lastUpdate
+              np.lastUpdate = op.lastUpdate;
             }
           }
 
+          const nextStr = JSON.stringify(data.projects);
           state.projects = data.projects;
           saveState();
           if (prevStr !== nextStr) {
@@ -2021,18 +2039,39 @@ git push -u origin main</code></pre>
       }
     }
 
-    function getNotifReadAt() {
+    function getNotifReadMap() {
       try {
-        return localStorage.getItem(NOTIF_READ_KEY) || '';
+        const raw = localStorage.getItem(NOTIF_READ_MAP_KEY);
+        return raw ? JSON.parse(raw) : {};
       } catch (e) {
-        return '';
+        return {};
       }
     }
 
-    function setNotifReadAt(isoStr) {
+    function saveNotifReadMap(map) {
       try {
-        localStorage.setItem(NOTIF_READ_KEY, isoStr);
+        localStorage.setItem(NOTIF_READ_MAP_KEY, JSON.stringify(map));
       } catch (e) {}
+    }
+
+    function isProjectNotifUnread(p, readMap) {
+      if (!p || !p.lastUpdate || !p.lastUpdate.at) return false;
+      return readMap[String(p.id)] !== p.lastUpdate.at;
+    }
+
+    function markProjectNotifRead(projectId, updateAt) {
+      if (!updateAt) return;
+      const map = getNotifReadMap();
+      map[String(projectId)] = updateAt;
+      saveNotifReadMap(map);
+    }
+
+    function markAllProjectNotifsRead() {
+      const map = getNotifReadMap();
+      for (const p of getRecentDisbursementUpdates()) {
+        map[String(p.id)] = p.lastUpdate.at;
+      }
+      saveNotifReadMap(map);
     }
 
     function formatDateTimeShort(isoStr) {
@@ -2060,9 +2099,8 @@ git push -u origin main</code></pre>
 
     function renderNotifications() {
       const updates = getRecentDisbursementUpdates();
-      const readAt = getNotifReadAt();
-      const readTime = readAt ? new Date(readAt).getTime() : 0;
-      const unreadList = updates.filter(p => new Date(p.lastUpdate.at).getTime() > readTime);
+      const readMap = getNotifReadMap();
+      const unreadList = updates.filter(p => isProjectNotifUnread(p, readMap));
 
       // Header bell badge
       const badge = document.getElementById('notifUnreadBadge');
@@ -2075,75 +2113,95 @@ git push -u origin main</code></pre>
         }
       }
 
-      // Overview box count
+      // Sidebar count pill (luôn hiển thị tổng số công trình phát sinh)
       const countEl = document.getElementById('recentNotifCount');
       if (countEl) {
         countEl.textContent = unreadList.length > 0
-          ? `${unreadList.length} chưa đọc / ${updates.length} cập nhật`
-          : `${updates.length} cập nhật gần đây`;
+          ? `${unreadList.length} mới / ${updates.length} công trình`
+          : `${updates.length} công trình (đã đọc)`;
       }
 
       const renderItemHtml = (p, compact) => {
         const u = p.lastUpdate;
-        const isUnread = new Date(u.at).getTime() > readTime;
+        const isUnread = isProjectNotifUnread(p, readMap);
         const delta = Number(u.deltaGn) || 0;
         let deltaBadge = '';
         if (delta > 0) {
-          deltaBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">+${formatMoney(delta)}</span>`;
+          deltaBadge = isUnread
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">+${formatMoney(delta)}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-600 whitespace-nowrap">+${formatMoney(delta)}</span>`;
         } else if (delta < 0) {
-          deltaBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 whitespace-nowrap">${formatMoney(delta)}</span>`;
+          deltaBadge = isUnread
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 whitespace-nowrap">${formatMoney(delta)}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-600 whitespace-nowrap">${formatMoney(delta)}</span>`;
         } else if (u.type === 'new') {
-          deltaBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700 whitespace-nowrap">Dự án mới</span>`;
+          deltaBadge = isUnread
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700 whitespace-nowrap">Dự án mới</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-600 whitespace-nowrap">Dự án mới</span>`;
         } else {
-          deltaBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 whitespace-nowrap">Cập nhật thông tin</span>`;
+          deltaBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-600 whitespace-nowrap">Cập nhật thông tin</span>`;
         }
 
         const srcDetail = Array.isArray(u.changedSources) && u.changedSources.length > 0
           ? u.changedSources.map(cs => `${escapeHtml(cs.short)}: ${cs.delta >= 0 ? '+' : ''}${formatMoney(cs.delta)}`).join(' · ')
           : (u.note || 'Đã điều chỉnh số liệu dự án');
 
+        const cardStyle = isUnread
+          ? 'bg-emerald-50/85 hover:bg-emerald-100/70 border-emerald-300 ring-1 ring-emerald-200/70'
+          : 'bg-slate-50/75 hover:bg-slate-100/80 border-slate-200/90 opacity-85';
+
+        const titleColor = isUnread ? 'text-slate-900 font-bold' : 'text-slate-600 font-semibold';
+        const detailColor = isUnread ? 'text-slate-700' : 'text-slate-500';
+
         return `
-          <button type="button" data-notif-project-id="${p.id}" class="notif-jump-btn w-full text-left ${compact ? 'px-4 py-3' : 'p-3 rounded-xl border border-slate-200/80'} ${isUnread ? 'bg-emerald-50/60 hover:bg-emerald-50' : 'bg-white hover:bg-slate-50'} transition flex items-start justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                ${isUnread ? '<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>' : ''}
-                <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">Dự án #${p.id}: ${escapeHtml(p.name)}</span>
+          <button type="button" data-notif-project-id="${p.id}" data-notif-at="${escapeHtml(u.at)}" class="notif-jump-btn w-full text-left ${compact ? 'px-4 py-3' : 'p-3 rounded-xl border shadow-2xs'} ${cardStyle} transition space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-1.5 min-w-0">
+                ${isUnread
+                  ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 mt-1 ring-2 ring-emerald-200"></span>'
+                  : '<span class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0 mt-1"></span>'}
+                <span class="text-xs ${titleColor} leading-snug">Dự án #${p.id}: ${escapeHtml(p.name)}</span>
               </div>
-              <p class="text-xs text-slate-600 mt-0.5 truncate">${srcDetail}</p>
-              <span class="text-[11px] text-slate-400 mt-0.5 block">${formatDateTimeShort(u.at)}</span>
             </div>
-            <div class="shrink-0 flex flex-col items-end gap-1">
-              ${deltaBadge}
-              <span class="text-[11px] font-semibold text-blue-600">Xem →</span>
+            <p class="text-[11px] ${detailColor} leading-relaxed">${srcDetail}</p>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span class="text-[11px] text-slate-400">${formatDateTimeShort(u.at)} · ${isUnread ? '<span class="text-emerald-700 font-semibold">Mới</span>' : '<span class="text-slate-400">Đã đọc</span>'}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                ${deltaBadge}
+                <span class="text-[11px] font-semibold ${isUnread ? 'text-blue-600' : 'text-slate-500'}">Xem →</span>
+              </div>
             </div>
           </button>
         `;
       };
 
-      // Populate Overview Notification Box (top 5)
+      // Populate Left Notification Sidebar (luôn hiển thị tất cả công trình có phát sinh, không bị ẩn khi đã đọc)
       const boxList = document.getElementById('recentNotifList');
       if (boxList) {
         if (updates.length === 0) {
-          boxList.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 rounded-xl px-3.5 py-3 border border-dashed border-slate-200">Chưa có dự án nào phát sinh số liệu giải ngân mới. Khi bạn hoặc đồng nghiệp cập nhật số giải ngân, thông báo chi tiết sẽ tự động hiển thị ngay tại đây.</div>`;
+          boxList.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 rounded-xl px-3.5 py-3 border border-dashed border-slate-200">Chưa có dự án nào phát sinh số liệu giải ngân mới. Khi bạn hoặc đồng nghiệp cập nhật số giải ngân, thông báo chi tiết sẽ tự động hiển thị cố định tại đây.</div>`;
         } else {
-          boxList.innerHTML = updates.slice(0, 5).map(p => renderItemHtml(p, false)).join('');
+          boxList.innerHTML = updates.map(p => renderItemHtml(p, false)).join('');
         }
       }
 
-      // Populate Header Bell Dropdown (top 15)
+      // Populate Header Bell Dropdown
       const dropList = document.getElementById('notifDropdownList');
       if (dropList) {
         if (updates.length === 0) {
           dropList.innerHTML = `<div class="px-4 py-6 text-center text-xs text-slate-500">Chưa có thông báo phát sinh giải ngân mới.</div>`;
         } else {
-          dropList.innerHTML = updates.slice(0, 15).map(p => renderItemHtml(p, true)).join('');
+          dropList.innerHTML = updates.map(p => renderItemHtml(p, true)).join('');
         }
       }
 
-      // Wire click-to-jump on all notification items
+      // Bấm vào từng công trình: đổi màu sang đã đọc (vẫn giữ nguyên trên danh sách) và mở chi tiết dự án
       document.querySelectorAll('.notif-jump-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = Number(btn.dataset.notifProjectId);
+          const at = btn.dataset.notifAt || '';
+          markProjectNotifRead(pid, at);
+          renderNotifications();
           document.getElementById('notifDropdown').classList.add('hidden');
           switchTab('projects');
           openEditModal(pid);
@@ -3234,11 +3292,13 @@ git push -u origin main</code></pre>
       document.addEventListener('click', e => {
         if (notifWrap && !notifWrap.contains(e.target)) notifDrop.classList.add('hidden');
       });
-      document.getElementById('btnMarkAllRead').addEventListener('click', () => {
-        setNotifReadAt(new Date().toISOString());
+      const handleMarkAllRead = () => {
+        markAllProjectNotifsRead();
         renderNotifications();
-        showToast('Đã đánh dấu tất cả thông báo là đã đọc');
-      });
+        showToast('Đã chuyển màu toàn bộ thông báo sang trạng thái đã đọc');
+      };
+      document.getElementById('btnMarkAllRead').addEventListener('click', handleMarkAllRead);
+      document.getElementById('btnSidebarMarkRead').addEventListener('click', handleMarkAllRead);
 
       renderOverview();
       renderProjects();
