@@ -615,7 +615,7 @@ git push -u origin main</code></pre>
       </div>
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200 shrink-0">
         <span>Phiên bản</span>
-        <span class="text-blue-700 font-bold">v4.1</span>
+        <span class="text-blue-700 font-bold">v4.2</span>
       </div>
     </div>
   </footer>
@@ -1826,6 +1826,39 @@ git push -u origin main</code></pre>
       return JSON.parse(JSON.stringify(INITIAL_PROJECTS));
     }
 
+    const INITIAL_MAP = new Map(INITIAL_PROJECTS.map(p => [p.id, p]));
+
+    // Nếu dự án đã thay đổi số giải ngân so với file Excel gốc nhưng chưa có trường lastUpdate,
+    // tự động khôi phục thông báo phát sinh để cột bên trái luôn hiển thị đầy đủ
+    function ensureLastUpdateFromBaseline(projects) {
+      if (!Array.isArray(projects)) return;
+      for (const p of projects) {
+        if (p.lastUpdate && p.lastUpdate.at) continue;
+        const base = INITIAL_MAP.get(p.id);
+        const baseGn = base ? getProjectMetrics(base, 'all').gn : 0;
+        const currGn = getProjectMetrics(p, 'all').gn;
+        const delta = currGn - baseGn;
+        if (delta !== 0 || !base) {
+          const changedSources = [];
+          for (const s of SOURCES) {
+            const bg = base ? (Number(base.sources?.[s.key]?.gn) || 0) : 0;
+            const cg = Number(p.sources?.[s.key]?.gn) || 0;
+            if (cg !== bg) {
+              changedSources.push({ key: s.key, short: s.short, delta: cg - bg });
+            }
+          }
+          p.lastUpdate = {
+            at: '2026-12-03T00:00:00.000Z',
+            deltaGn: delta,
+            newGn: currGn,
+            type: !base ? 'new' : 'disbursement',
+            changedSources,
+            note: !base ? 'Dự án bổ sung mới' : `Phát sinh giải ngân so với KH ban đầu`
+          };
+        }
+      }
+    }
+
     function computeDataHash(data) {
       const str = JSON.stringify(data);
       let hash = 5381;
@@ -1846,6 +1879,7 @@ git push -u origin main</code></pre>
           // Chỉ dùng bản lưu trên trình duyệt nếu cùng phiên bản dữ liệu gốc trong index.html
           if (parsed && parsed.hash === INITIAL_DATA_HASH && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
             state.projects = parsed.projects;
+            ensureLastUpdateFromBaseline(state.projects);
             return;
           }
           // Nếu index.html đã có số liệu mới, tự động xóa bộ nhớ cũ
@@ -1970,6 +2004,7 @@ git push -u origin main</code></pre>
             }
           }
 
+          ensureLastUpdateFromBaseline(data.projects);
           const nextStr = JSON.stringify(data.projects);
           state.projects = data.projects;
           saveState();
